@@ -144,6 +144,15 @@
       tags:
         - notforbuild
 
+    - role: cycloid.systemd
+      systemd_type: dropin
+      systemd_dropin_service_name: "concourse-worker"
+      systemd_dropin_name: stoptimeout
+      systemd_dropin_priority: "03"
+      systemd_dropin_content:
+        - "[Service]"
+        - "TimeoutStopSec={{ concourse_worker_stop_timeout }}"
+
     - role: cycloid.concourse
       tags:
         - concourse

@@ -18,3 +18,6 @@
 
 #. concourse_worker_dns_server (optional): ""
 #+ Override DNS server or add additionals one depending of the container runtime you use. ex '1.1.1.1,8.8.8.8'
+
+#. concourse_worker_stop_timeout (optional): 7200
+#+ Seconds systemd waits for the worker to finish its running builds and de-register before killing it on stop. Must be longer than your longest build.
