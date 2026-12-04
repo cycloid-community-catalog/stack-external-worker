@@ -16,6 +16,10 @@ nvme_mapping_run: false
 concourse_service_worker_cleaner_enabled: false
 concourse_service_watchdog_enabled: true
 
+# ExecStop retires the worker, so systemd has to wait for the running builds to finish.
+# The 90s systemd default would kill them. 7200 is the AWS lifecycle hook heartbeat maximum.
+concourse_worker_stop_timeout: 7200
+
 # user's home where playbooks will be run from
 install_user: "{% if ansible_system_vendor == \"Scaleway\" %}root{% else %}admin{% endif %}"
 install_user_group: "{{ install_user }}"
